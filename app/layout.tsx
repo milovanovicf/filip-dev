@@ -1,5 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Anton, Syne } from "next/font/google";
+import { profile } from "./data/profile";
+import { siteUrl } from "./lib/site";
 import "./globals.css";
 
 const displayFallback = Anton({
@@ -13,10 +15,27 @@ const syne = Syne({
   subsets: ["latin", "latin-ext"],
 });
 
+const description =
+  "Full-stack software engineer in Belgrade, Serbia. I build web apps, data pipelines and dashboards with Next.js, TypeScript, PostgreSQL and BigQuery.";
+
 export const metadata: Metadata = {
-  title: "Filip Milovanović | Software Engineer",
-  description:
-    "Software engineer in Belgrade. I turn the processes your team runs by hand into software people actually like using.",
+  metadataBase: new URL(siteUrl),
+  title: `${profile.name} | ${profile.role}`,
+  description,
+  authors: [{ name: profile.name, url: siteUrl }],
+  creator: profile.name,
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "profile",
+    url: "/",
+    siteName: profile.name,
+    title: `${profile.name} | ${profile.role}`,
+    description,
+    locale: "en_US",
+    firstName: "Filip",
+    lastName: "Milovanović",
+  },
+  twitter: { card: "summary_large_image", title: `${profile.name} | ${profile.role}`, description },
   icons: { icon: "/images/fm-logo.svg" },
 };
 

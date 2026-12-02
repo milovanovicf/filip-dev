@@ -2,6 +2,7 @@ import Image from "next/image";
 import type { CSSProperties, ReactNode } from "react";
 import { Deck, type DeckPanel } from "./components/deck";
 import { about, contact, experience, intro, profile, projects, solve, toolbox } from "./data/profile";
+import { siteUrl } from "./lib/site";
 
 export default function Home() {
   const panels: DeckPanel[] = [
@@ -14,8 +15,26 @@ export default function Home() {
     { id: "contact", label: "Contact", inNav: false, tone: "dim", content: <Contact /> },
   ];
 
+  const person = {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    name: profile.name,
+    jobTitle: profile.role,
+    url: siteUrl,
+    email: `mailto:${profile.email}`,
+    image: `${siteUrl}/images/portrait.jpg`,
+    address: { "@type": "PostalAddress", addressLocality: "Belgrade", addressCountry: "RS" },
+    worksFor: { "@type": "Organization", name: experience.jobs[0].company },
+    knowsAbout: toolbox.groups.flatMap((group) => group.items),
+    sameAs: [profile.linkedin, profile.github, profile.instagram],
+  };
+
   return (
     <main>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(person).replace(/</g, "\\u003c") }}
+      />
       <h1 className="sr-only">
         {profile.name}, {profile.role}
       </h1>
