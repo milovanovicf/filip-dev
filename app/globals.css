@@ -1,26 +1,75 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* Licensed font: drop the file into public/fonts/ and it is picked up; Anton stands in until then. */
+@font-face {
+  font-family: "TT Supermolot Neue Cond";
+  src:
+    local("TT Supermolot Neue Condensed"),
+    local("TTSupermolotNeue-CondRegular"),
+    url("/fonts/TTSupermolotNeue-CondRegular.woff2") format("woff2"),
+    url("/fonts/TTSupermolotNeue-CondRegular.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-ink: #142222;
+  --color-deep: #0d1717;
+  --color-paper: #f4efe9;
+  --color-accent: #e27b5d;
+  --font-display: "TT Supermolot Neue Cond", var(--font-anton), sans-serif;
+  --font-sans: var(--font-syne), system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+html {
+  font-size: 16px;
+}
+
+/* Scale the whole rem-based layout up on large displays, bounded by both width and height. */
+@media (min-width: 1536px) and (min-height: 860px) {
+  html {
+    font-size: clamp(16px, min(10.8px + 0.337vw, 1.5vh), 21px);
   }
 }
 
+html,
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+  background: var(--color-deep);
+  color: var(--color-paper);
+}
+
+body {
+  font-family: var(--font-syne), system-ui, sans-serif;
+}
+
+::selection {
+  background: var(--color-accent);
+  color: var(--color-deep);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-paper);
+  outline-offset: 3px;
+}
+
+.hero-word {
+  transform: translateY(calc((var(--i) - var(--step, 0)) * 110%));
+  opacity: calc(1 - min(1, abs(var(--i) - var(--step, 0))));
+  transition:
+    transform 0.75s cubic-bezier(0.75, 0, 0.25, 1),
+    opacity 0.75s cubic-bezier(0.75, 0, 0.25, 1);
+}
+
+.panel-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--color-paper) 30%, transparent) transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-word {
+    transition: none;
+  }
 }
