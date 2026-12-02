@@ -360,12 +360,14 @@ export function Deck({ panels }: { panels: DeckPanel[] }) {
   return (
     <div className="absolute inset-0 overflow-hidden bg-deep">
       <div aria-hidden className="absolute inset-0 overflow-hidden">
-        <div className="absolute inset-0 lg:left-[-20%]">
+        {/* On large screens the photo is shown smaller than the screen, with the head at about a third
+            of the width, and its edges fade into the page colour. */}
+        <div className="absolute inset-0 lg:inset-auto lg:top-0 lg:left-[calc(36vw-0.4*min(96vw,165vh))] lg:aspect-[1920/925] lg:w-[min(96vw,165vh)] lg:[mask-composite:intersect] lg:[mask-image:linear-gradient(to_right,transparent,black_10%,black_88%,transparent),linear-gradient(to_top,transparent,black_22%)]">
           <Image
             src="/images/portrait.jpg"
             alt=""
             fill
-            sizes="(min-width: 1024px) 120vw, 100vw"
+            sizes="(min-width: 1024px) 96vw, 100vw"
             fetchPriority="high"
             className="object-cover object-[40%_45%]"
           />
@@ -399,7 +401,14 @@ export function Deck({ panels }: { panels: DeckPanel[] }) {
         />
       ))}
 
-      <header className="absolute inset-x-0 top-0 z-30 flex items-center justify-between gap-6 bg-gradient-to-b from-deep via-deep/85 to-transparent px-5 pt-4 pb-10 md:px-8 md:pt-6 md:pb-12">
+      <header className="absolute inset-x-0 top-0 z-30 flex items-center justify-between gap-6 px-5 pt-4 pb-10 md:px-8 md:pt-6 md:pb-14">
+        <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-b from-deep/50 to-transparent" />
+        <div
+          aria-hidden
+          className={`absolute inset-0 -z-10 bg-gradient-to-b from-deep from-55% to-transparent transition-opacity duration-700 ${
+            dimmed ? "opacity-100" : "opacity-0"
+          }`}
+        />
         <a
           href={`#${panels[0].id}`}
           onClick={(e) => {
@@ -421,7 +430,7 @@ export function Deck({ panels }: { panels: DeckPanel[] }) {
 
         <nav
           aria-label="Pages"
-          className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-1 rounded-full border border-paper/20 bg-deep/60 px-3 py-2 lg:flex"
+          className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-2 lg:flex"
         >
           {panels.map((panel, i) =>
             panel.inNav ? (
@@ -433,13 +442,13 @@ export function Deck({ panels }: { panels: DeckPanel[] }) {
                   navigate(i);
                 }}
                 aria-current={i === active ? "page" : undefined}
-                className={`relative px-4 py-2 text-[0.9375rem] whitespace-nowrap transition-colors ${
+                className={`relative px-3 py-2 text-[0.9375rem] whitespace-nowrap transition-colors ${
                   i === active ? "text-paper" : "text-paper/60 hover:text-paper"
                 }`}
               >
                 {panel.label}
                 <span
-                  className={`absolute inset-x-4 -bottom-0.5 h-px bg-paper transition-transform duration-500 ${
+                  className={`absolute inset-x-3 bottom-0.5 h-px bg-accent transition-transform duration-500 ${
                     i === active ? "scale-x-100" : "scale-x-0"
                   }`}
                 />
@@ -448,14 +457,14 @@ export function Deck({ panels }: { panels: DeckPanel[] }) {
           )}
         </nav>
 
-        <div className="hidden items-center gap-3 md:flex">
+        <div className="hidden items-center gap-7 md:flex">
           <a
             href={profile.github}
             target="_blank"
             rel="noreferrer"
-            className="rounded-full border border-paper/30 bg-deep/60 px-6 py-3 text-[0.9375rem] transition-colors hover:border-paper"
+            className="text-[0.9375rem] text-paper/75 transition-colors hover:text-paper"
           >
-            GitHub
+            GitHub <span aria-hidden>↗</span>
           </a>
           <a
             href={`#${panels[panels.length - 1].id}`}
@@ -463,7 +472,7 @@ export function Deck({ panels }: { panels: DeckPanel[] }) {
               e.preventDefault();
               navigate(panels.length - 1);
             }}
-            className="rounded-full bg-paper px-6 py-3 text-[0.9375rem] font-semibold text-deep transition-colors hover:bg-accent"
+            className="text-[0.9375rem] font-semibold underline decoration-accent decoration-2 underline-offset-[6px] transition-colors hover:text-accent"
           >
             Let&apos;s talk
           </a>
@@ -474,7 +483,7 @@ export function Deck({ panels }: { panels: DeckPanel[] }) {
           onClick={() => setMenuOpen((open) => !open)}
           aria-expanded={menuOpen}
           aria-controls="mobile-menu"
-          className="relative z-50 rounded-full border border-paper/30 bg-deep/60 px-5 py-2.5 text-sm md:hidden"
+          className="relative z-50 py-2 text-[0.9375rem] font-semibold underline decoration-accent decoration-2 underline-offset-[6px] md:hidden"
         >
           {menuOpen ? "Close" : "Menu"}
         </button>
@@ -504,7 +513,7 @@ export function Deck({ panels }: { panels: DeckPanel[] }) {
         </ul>
       </div>
 
-      <footer className="pointer-events-none absolute inset-x-0 bottom-0 z-30 flex items-end justify-between gap-4 bg-gradient-to-t from-deep via-deep/80 to-transparent px-5 pt-20 pb-4 md:px-8 md:pb-6">
+      <footer className="pointer-events-none absolute inset-x-0 bottom-0 z-30 flex items-end justify-between gap-4 bg-gradient-to-t from-deep/95 via-deep/50 to-transparent px-5 pt-12 pb-4 md:px-8 md:pb-6">
         <p className="text-sm text-paper/70">
           <span className="font-semibold text-paper">{String(active + 1).padStart(2, "0")}</span>
           <span className="mx-2">/</span>
@@ -528,7 +537,7 @@ export function Deck({ panels }: { panels: DeckPanel[] }) {
       <div
         ref={hintEl}
         aria-hidden
-        className="pointer-events-none absolute bottom-24 left-1/2 z-30 flex -translate-x-1/2 flex-col items-center gap-2 rounded-full bg-deep/80 px-6 py-3 opacity-0 transition-opacity duration-300 md:bottom-28"
+        className="pointer-events-none absolute bottom-24 left-1/2 z-30 flex -translate-x-1/2 flex-col items-center gap-2 rounded-md bg-deep/85 px-5 py-3 opacity-0 transition-opacity duration-300 md:bottom-28"
       >
         <p className="text-xs tracking-[0.2em] whitespace-nowrap uppercase">
           <span className="text-paper/60">Keep scrolling</span> <span data-hint-label className="text-paper" />

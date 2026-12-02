@@ -14,7 +14,7 @@ const syne = Syne({
 });
 
 export const metadata: Metadata = {
-  title: "Filip Milovanović — Software Engineer",
+  title: "Filip Milovanović | Software Engineer",
   description:
     "Software engineer in Belgrade. I turn the processes your team runs by hand into software people actually like using.",
   icons: { icon: "/images/fm-logo.svg" },
