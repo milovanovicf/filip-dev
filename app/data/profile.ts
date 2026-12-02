@@ -16,21 +16,21 @@ export const intro = {
 export const solve = {
   title: "Spreadsheets don't scale. Software does.",
   body: [
-    "Most teams don't need another dashboard template. They need the thing in the middle fixed: hours tracked in shared sheets, reports rebuilt by hand every month, data spread over five tools that never quite agree.",
-    "That's the work I like best. I sit with the people doing it, map how it really works, and build what replaces it — from the database and the data pipeline to the screen someone opens every morning.",
+    "A lot of teams still run on shared spreadsheets, reports rebuilt by hand every month, and numbers that never quite match from one tool to the next.",
+    "That's what I like fixing. I talk to the people doing the work, find what slows them down, and build the tool that does it for them — from the database all the way to the screen.",
   ],
   reasons: [
     {
-      title: "One person, whole product",
-      text: "Frontend, backend, data, cloud and deploy. Fewer handoffs means less gets lost between them.",
+      title: "I build the whole thing",
+      text: "Frontend, backend, data and deployment. No handoffs, so nothing gets lost along the way.",
     },
     {
       title: "Numbers you can trust",
-      text: "I build the pipeline under the dashboard too, so the chart and the finance team finally agree.",
+      text: "I build the data behind the dashboard too, so the numbers match everywhere you look.",
     },
     {
-      title: "Designed, not just built",
-      text: "I came to code through UI/UX design. What I ship is meant to be used without a manual.",
+      title: "Easy to use",
+      text: "I started out in UI/UX design, so what I build works without a manual.",
     },
   ],
 };
