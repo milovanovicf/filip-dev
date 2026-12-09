@@ -459,6 +459,14 @@ export function Deck({ panels }: { panels: DeckPanel[] }) {
 
         <div className="hidden items-center gap-7 md:flex">
           <a
+            href={profile.cv}
+            target="_blank"
+            rel="noreferrer"
+            className="text-[0.9375rem] text-paper/75 transition-colors hover:text-paper"
+          >
+            CV <span aria-hidden>↗</span>
+          </a>
+          <a
             href={profile.github}
             target="_blank"
             rel="noreferrer"

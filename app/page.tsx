@@ -257,6 +257,7 @@ function Contact() {
         {profile.email}
       </a>
       <div className="flex flex-wrap gap-x-8 gap-y-3 text-lg">
+        <TextLink href={profile.cv}>CV (PDF)</TextLink>
         <TextLink href={profile.linkedin}>LinkedIn</TextLink>
         <TextLink href={profile.github}>GitHub</TextLink>
         <TextLink href={profile.instagram}>Instagram</TextLink>

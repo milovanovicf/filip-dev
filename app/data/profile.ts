@@ -6,6 +6,8 @@ export const profile = {
   linkedin: "https://www.linkedin.com/in/filip-milovanovic-b8272a218/",
   instagram: "https://www.instagram.com/_filip.jpeg/",
   github: "https://github.com/milovanovicf",
+  // Served from public/fm_cv.pdf, so the stable URL is <site>/fm_cv.pdf.
+  cv: "/fm_cv.pdf",
 };
 
 export const intro = {
@@ -52,27 +54,27 @@ export const experience: { title: string; jobs: Job[] } = {
       company: "s360 Digital",
       role: "Software Engineer",
       period: "2025 – now",
-      text: "I'm the project owner of Pulse, the marketing analytics platform used by s360's team and its clients.",
+      text: "Project owner of Pulse, the marketing analytics platform used by s360's team and its clients.",
       highlights: [
-        "New dashboards for Programmatic, Marketing Automation, Non-Paid Revenue, LLM Share of Traffic and an enterprise KPI overview, each built from the BigQuery queries up to the charts.",
-        "Access control per client, down to brand and country, enforced on the server, so one client can never see another's data.",
-        "Moved login to the company's s360 OS SDK and built scheduled email exports of any chart, table or page, filters included.",
-        "Made pages load faster with query caching, parallel fetching and streaming, so nobody sits looking at a blank screen.",
+        "Built four dashboards and the server-side tenant isolation behind them: limits per client brand and country, SSO and parameterized SQL, so each client only ever sees its own data.",
+        "Moving the data source from batch BigQuery tables to live provider APIs, with request coalescing, rate-limit retries and no caching of degraded responses.",
+        "Built scheduled email exports with Cloud Scheduler and Resend, on export logic shared by the browser and the server, so people get their reports without logging in.",
       ],
-      stack: ["Next.js 16", "React 19", "TypeScript", "PostgreSQL", "Prisma", "BigQuery", "Cloud Run"],
+      stack: ["Next.js 16", "React 19", "TypeScript", "PostgreSQL", "Prisma", "BigQuery", "Cloud Run", "Resend"],
       also: [
-        "The financial reporting platform leadership uses to follow revenue, with about 25 analytics endpoints on a layered BigQuery pipeline.",
-        "A time registration system that replaced manual timesheets and calculates hours per department and country on its own.",
-        "An ads scraper that reads network traffic instead of HTML. In a test run it found 1,703 unique ads where the old one found about 50. The searchable Ads Library runs on top of it.",
+        "The financial reporting platform leadership uses to follow revenue. I built most of the backend: about 40 REST endpoints in Flask over parameterized BigQuery SQL, with data scoped on the server across 6 roles by department, country and specialist.",
+        "A time registration system that replaced manual timesheets. I took it over as a prototype, split the Flask backend into blueprints and added a manager role with department-scoped access, admin editing of hours and a filterable admin dashboard.",
+        "An ads scraper for Meta, TikTok, Google and Pinterest that reads the sites' internal API responses instead of HTML. In a test run it found 1,703 unique ads where the old one found about 50. Rerun-safe BigQuery loads (staging table, MERGE upserts, de-duplication) feed the searchable Ads Library on top of it.",
       ],
     },
     {
       company: "DodoSTT",
       role: "Full-Stack Web Developer",
       period: "2022 – 2025",
-      text: "Ruby on Rails and Vue.js on an accounting and invoicing platform for the Norwegian market, including the integrations that pull in financial data from outside systems.",
+      text: "Ruby on Rails and Vue.js on an accounting and invoicing platform for the Norwegian market, working across the backend and the frontend.",
       highlights: [
-        "Took an inventory and warehouse management system from specification to production, tests included.",
+        "Built the integrations that import financial data from outside systems into the platform.",
+        "Took an inventory and warehouse management system from specification to production, automated tests included.",
       ],
       stack: ["Ruby on Rails", "Vue.js", "GraphQL", "jQuery", "WordPress", "WooCommerce"],
     },
