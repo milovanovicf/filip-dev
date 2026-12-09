@@ -54,7 +54,7 @@ export const experience: { title: string; jobs: Job[] } = {
       company: "s360 Digital",
       role: "Software Engineer",
       period: "2025 – now",
-      text: "Project owner of Pulse, the marketing analytics platform used by s360's team and its clients.",
+      text: "Project owner of the marketing analytics platform used by s360's team and its clients.",
       highlights: [
         "Built four dashboards and the server-side tenant isolation behind them: limits per client brand and country, SSO and parameterized SQL, so each client only ever sees its own data.",
         "Moving the data source from batch BigQuery tables to live provider APIs, with request coalescing, rate-limit retries and no caching of degraded responses.",
@@ -64,7 +64,7 @@ export const experience: { title: string; jobs: Job[] } = {
       also: [
         "The financial reporting platform leadership uses to follow revenue. I built most of the backend: about 40 REST endpoints in Flask over parameterized BigQuery SQL, with data scoped on the server across 6 roles by department, country and specialist.",
         "A time registration system that replaced manual timesheets. I took it over as a prototype, split the Flask backend into blueprints and added a manager role with department-scoped access, admin editing of hours and a filterable admin dashboard.",
-        "An ads scraper for Meta, TikTok, Google and Pinterest that reads the sites' internal API responses instead of HTML. In a test run it found 1,703 unique ads where the old one found about 50. Rerun-safe BigQuery loads (staging table, MERGE upserts, de-duplication) feed the searchable Ads Library on top of it.",
+        "An ads scraper for Meta, TikTok, Google and Pinterest that reads the sites' internal API responses instead of HTML. In a test run it found 1,703 unique ads where the old one found about 50. Rerun-safe BigQuery loads (staging table, MERGE upserts, de-duplication) feed a searchable library of competitor ads on top of it.",
       ],
     },
     {
