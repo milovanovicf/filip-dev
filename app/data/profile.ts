@@ -100,6 +100,13 @@ export const projects: { title: string; items: Project[] } = {
       links: [{ label: "Visit live site", href: "https://uhvati-bus.vercel.app/" }],
     },
     {
+      name: "Majstor Dane",
+      text: "A website for a Belgrade workshop that makes dance shoes by hand. Customers browse a catalog of more than 25 models, read how ordering works and send a request with photos attached. With an admin panel where the staff upload photos, edit descriptions and set prices themselves, with AI background removal so every product photo looks the same.",
+      stack: ["Next.js"],
+      image: { src: "/images/projects/majstor-dane.jpg", alt: "Majstor Dane home page with handmade dance shoes" },
+      links: [{ label: "Visit live site", href: "https://majstor-dane.vercel.app/" }],
+    },
+    {
       name: "Analytics Platform",
       text: "Analytics for an online shop, built from scratch. It simulates customers browsing and buying, cleans and models that data in BigQuery, and shows revenue, orders, active users and where people drop off on a dashboard.",
       stack: ["Python", "BigQuery", "FastAPI", "Next.js", "Recharts"],
